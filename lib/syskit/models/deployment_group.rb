@@ -531,7 +531,7 @@ module Syskit
             # @return [Array<Deployment>]
             def use_deployment(
                 *names,
-                on: "localhost",
+                on: Syskit.conf.default_process_server_name,
                 simulation: Roby.app.simulation?,
                 loader: nil,
                 process_managers: Syskit.conf,
@@ -624,7 +624,7 @@ module Syskit
             # @see #use_deployment
             def use_deployments_from(
                 project_name,
-                on: "localhost",
+                on: Syskit.conf.process_server_name,
                 simulation: Roby.app.simulation?,
                 loader: nil,
                 process_managers: Syskit.conf,
