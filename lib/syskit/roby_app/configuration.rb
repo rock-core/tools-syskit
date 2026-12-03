@@ -6,7 +6,7 @@ module Syskit
         #
         # The main configuration instance is accessible as Syskit.conf or (if
         # running in a Roby application) as Conf.syskit
-        class Configuration
+        class Configuration # rubocop:disable Metrics/ClassLength
             # The application that we are configuring
             # @return [Roby::Application]
             attr_reader :app
@@ -125,6 +125,8 @@ module Syskit
             #
             # The default is 500ms
             attr_accessor :resolution_time_slice
+
+            attr_accessor :default_process_server_name
 
             # Indicate to the loggers which time field it should use as logical time
             #
@@ -324,6 +326,8 @@ module Syskit
                 @resolution_time_slice = 0.5
 
                 @log_rotation_period = nil
+
+                @default_process_server_name = "localhost"
 
                 clear
                 self.export_types = true
@@ -1019,7 +1023,7 @@ module Syskit
                 deployment_group.use_in_process_tasks(mappings, on: on, **mappings_kw)
             end
 
-            def use_deployment(*names, on: "localhost", **run_options)
+            def use_deployment(*names, on: @default_process_server_name, **run_options)
                 Roby.sanitize_keywords_to_array(names, run_options)
                 deployment_group.use_deployment(
                     *names, on: on, process_managers: self,
@@ -1027,7 +1031,7 @@ module Syskit
                 )
             end
 
-            def use_deployments_from(*names, on: "localhost", **run_options)
+            def use_deployments_from(*names, on: @default_process_server_name, **run_options)
                 Roby.sanitize_keywords_to_array(names, run_options)
                 deployment_group.use_deployment(
                     *names, on: on, process_managers: self,
