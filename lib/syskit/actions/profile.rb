@@ -500,7 +500,8 @@ module Syskit
             end
 
             # (see Models::DeploymentGroup#use_deployment)
-            def use_deployment(*names, on: "localhost", loader: nil, **run_options)
+            def use_deployment(*names, on: Syskit.conf.default_process_server_name,
+                loader: nil, **run_options)
                 deployment_group.use_deployment(*names, on: on, loader: loader, **run_options)
             end
 
